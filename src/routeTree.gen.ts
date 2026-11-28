@@ -10,33 +10,115 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AdminRouteImport } from './routes/admin'
+import { Route as LocalRouteImport } from './routes/local'
+import { Route as MapaRouteImport } from './routes/mapa'
+import { Route as PerfilRouteImport } from './routes/perfil'
+import { Route as CheckInPlaceIdRouteImport } from './routes/check-in.$placeId'
+import { Route as LugarPlaceIdRouteImport } from './routes/lugar.$placeId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminRoute = AdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LocalRoute = LocalRouteImport.update({
+  id: '/local',
+  path: '/local',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MapaRoute = MapaRouteImport.update({
+  id: '/mapa',
+  path: '/mapa',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PerfilRoute = PerfilRouteImport.update({
+  id: '/perfil',
+  path: '/perfil',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CheckInPlaceIdRoute = CheckInPlaceIdRouteImport.update({
+  id: '/check-in/$placeId',
+  path: '/check-in/$placeId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LugarPlaceIdRoute = LugarPlaceIdRouteImport.update({
+  id: '/lugar/$placeId',
+  path: '/lugar/$placeId',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/admin': typeof AdminRoute
+  '/local': typeof LocalRoute
+  '/mapa': typeof MapaRoute
+  '/perfil': typeof PerfilRoute
+  '/check-in/$placeId': typeof CheckInPlaceIdRoute
+  '/lugar/$placeId': typeof LugarPlaceIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/admin': typeof AdminRoute
+  '/local': typeof LocalRoute
+  '/mapa': typeof MapaRoute
+  '/perfil': typeof PerfilRoute
+  '/check-in/$placeId': typeof CheckInPlaceIdRoute
+  '/lugar/$placeId': typeof LugarPlaceIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/admin': typeof AdminRoute
+  '/local': typeof LocalRoute
+  '/mapa': typeof MapaRoute
+  '/perfil': typeof PerfilRoute
+  '/check-in/$placeId': typeof CheckInPlaceIdRoute
+  '/lugar/$placeId': typeof LugarPlaceIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/admin'
+    | '/local'
+    | '/mapa'
+    | '/perfil'
+    | '/check-in/$placeId'
+    | '/lugar/$placeId'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/admin'
+    | '/local'
+    | '/mapa'
+    | '/perfil'
+    | '/check-in/$placeId'
+    | '/lugar/$placeId'
+  id:
+    | '__root__'
+    | '/'
+    | '/admin'
+    | '/local'
+    | '/mapa'
+    | '/perfil'
+    | '/check-in/$placeId'
+    | '/lugar/$placeId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AdminRoute: typeof AdminRoute
+  LocalRoute: typeof LocalRoute
+  MapaRoute: typeof MapaRoute
+  PerfilRoute: typeof PerfilRoute
+  CheckInPlaceIdRoute: typeof CheckInPlaceIdRoute
+  LugarPlaceIdRoute: typeof LugarPlaceIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +130,59 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin': {
+      id: '/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AdminRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/local': {
+      id: '/local'
+      path: '/local'
+      fullPath: '/local'
+      preLoaderRoute: typeof LocalRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/mapa': {
+      id: '/mapa'
+      path: '/mapa'
+      fullPath: '/mapa'
+      preLoaderRoute: typeof MapaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/perfil': {
+      id: '/perfil'
+      path: '/perfil'
+      fullPath: '/perfil'
+      preLoaderRoute: typeof PerfilRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/check-in/$placeId': {
+      id: '/check-in/$placeId'
+      path: '/check-in/$placeId'
+      fullPath: '/check-in/$placeId'
+      preLoaderRoute: typeof CheckInPlaceIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/lugar/$placeId': {
+      id: '/lugar/$placeId'
+      path: '/lugar/$placeId'
+      fullPath: '/lugar/$placeId'
+      preLoaderRoute: typeof LugarPlaceIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AdminRoute: AdminRoute,
+  LocalRoute: LocalRoute,
+  MapaRoute: MapaRoute,
+  PerfilRoute: PerfilRoute,
+  CheckInPlaceIdRoute: CheckInPlaceIdRoute,
+  LugarPlaceIdRoute: LugarPlaceIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

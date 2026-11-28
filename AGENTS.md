@@ -28,3 +28,6 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Architecture
+- Use the shared typed place dataset for every user and admin view so wifi, plugs, occupancy, and pricing stay consistent across the prototype.
